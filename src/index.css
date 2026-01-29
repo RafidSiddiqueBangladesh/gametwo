@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap');
+
+/* Endless Runner Game Design System */
+
+@layer base {
+  :root {
+    --background: 200 80% 92%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 174 72% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 15 85% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 200 30% 85%;
+    --muted-foreground: 220 15% 40%;
+
+    --accent: 280 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 145 65% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 95% 55%;
+    --warning-foreground: 220 25% 10%;
+
+    --border: 200 30% 80%;
+    --input: 200 30% 85%;
+    --ring: 174 72% 45%;
+
+    --radius: 1rem;
+
+    /* Game-specific colors */
+    --game-sky-top: 200 85% 70%;
+    --game-sky-bottom: 200 90% 85%;
+    --game-ground: 140 45% 50%;
+    --game-track: 220 15% 35%;
+    --game-player: 174 80% 50%;
+    --game-obstacle: 0 70% 50%;
+    --game-coin: 45 100% 55%;
+
+    /* Gradients */
+    --gradient-sky: linear-gradient(180deg, hsl(200 85% 70%) 0%, hsl(200 90% 85%) 100%);
+    --gradient-score: linear-gradient(135deg, hsl(174 72% 45%) 0%, hsl(280 70% 55%) 100%);
+    --gradient-danger: linear-gradient(135deg, hsl(0 75% 55%) 0%, hsl(15 85% 60%) 100%);
+
+    /* Shadows */
+    --shadow-game-ui: 0 8px 32px hsla(220, 25%, 10%, 0.2);
+    --shadow-button: 0 4px 16px hsla(174, 72%, 45%, 0.4);
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 200 80% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 200 80% 95%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 200 80% 95%;
+
+    --primary: 174 72% 50%;
+    --primary-foreground: 220 25% 8%;
+
+    --secondary: 15 85% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 20% 20%;
+    --muted-foreground: 200 30% 65%;
+
+    --accent: 280 70% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 18%;
+    --ring: 174 72% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-outfit antialiased;
+  }
+}
+
+@layer utilities {
+  .text-gradient-score {
+    background: var(--gradient-score);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .game-panel {
+    background: hsla(0, 0%, 100%, 0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-game-ui);
+  }
+
+  .animate-pulse-fast {
+    animation: pulse 0.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
